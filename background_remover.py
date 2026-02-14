@@ -111,7 +111,12 @@ class BackgroundRemover:
         # 二値化（閾値0.5）
         binary_mask = (resized_mask > 0.5).astype(np.uint8) * 255
         
-        return binary_mask
+        # マスクの収縮処理（エッジの削除）
+        # カーネルサイズ (9, 9) で 1回 収縮を行うことで、エッジの白いノイズを4px除去する
+        kernel = np.ones((9, 9), np.uint8)
+        eroded_mask = cv2.erode(binary_mask, kernel, iterations=1)
+        
+        return eroded_mask
     
     def remove_background(self, image_path, output_path=None):
         """

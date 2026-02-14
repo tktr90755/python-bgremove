@@ -13,7 +13,7 @@ def test_background_removal():
     """背景除去のテストを実行"""
     
     # テスト用の画像パス（実際の画像に置き換えてください）
-    test_image = "test_image.jpg"
+    test_image = "Gemini_Generated_Image_8kn3zx8kn3zx8kn3.png"
     
     # 画像ファイルの存在確認
     if not os.path.exists(test_image):

@@ -147,6 +147,12 @@ class BackgroundRemover:
         # マスクをアルファチャンネルに適用
         result_image[:, :, 3] = binary_mask
         
+        # 透過部分をトリミング（非ゼロのアルファチャンネルのバウンディングボックスを取得）
+        coords = cv2.findNonZero(binary_mask)
+        if coords is not None:
+            x, y, w, h = cv2.boundingRect(coords)
+            result_image = result_image[y:y+h, x:x+w]
+        
         # 出力パスを決定
         if output_path is None:
             base_name = os.path.splitext(os.path.basename(image_path))[0]

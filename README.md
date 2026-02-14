@@ -8,7 +8,7 @@ U²Net の ONNX モデルを使って静止画の背景を透過 PNG に変換�
 - **OpenCV ベースの前処理**: 320×320 へリサイズし RGB 正規化後に U²Net へ入力
 - **フリンジ除去**: マスクを収縮（Erosion）させ、エッジの白いノイズを自動低減
 - **透過 PNG で保存**: 元ファイル名に `_no_bg` を付与して 32bit PNG を出力
-- **フォルダ一括処理**: `batch_remover.py` でディレクトリ内の画像を再帰なしで一括処理
+- **フォルダ一括処理**: `r.py` でディレクトリ内の画像を再帰なしで一括処理
 
 ## 動作環境
 
@@ -41,13 +41,13 @@ python background_remover.py products/sample0.png -o sample0_no_bg.png
 
 # 複数一括実行
 # productsフォルダ内のすべての画像を処理
-python batch_remover.py products
+python r.py products
 
 # 出力先を指定
-python batch_remover.py products -o processed_images
+python r.py products -o processed_images
 
 # カスタムモデルを使用
-python batch_remover.py products -m custom_model.onnx
+python r.py products -m custom_model.onnx
 ```
 
 ### 単体画像の背景除去
@@ -69,10 +69,10 @@ python background_remover.py input.jpg
 4. マスクを収縮させ、エッジのノイズを除去（9x9カーネルで約4px縮小）
 5. マスクをアルファチャンネルとして結合した PNG を保存
 
-### フォルダ内の画像をまとめて処理
+### フォルダ内の画像をまとめて処理 (r.py)
 
 ```bash
-python batch_remover.py path/to/images \
+python r.py path/to/images \
   -o path/to/output_dir \
   -m path/to/custom_model.onnx
 ```
@@ -80,6 +80,21 @@ python batch_remover.py path/to/images \
 - 入力ディレクトリ直下のファイルのみを対象（再帰処理なし）
 - `-o` を省略すると `input_dir_no_bg/` が兄弟ディレクトリとして自動生成
 - 失敗したファイルはリスト化され、処理統計が標準出力に表示されます
+
+### アイコン作成 (c.py)
+
+指定した画像を `.ico` (Windows用アイコン) と `.icns` (Mac用アイコン) 形式に変換・保存します。
+
+```bash
+# 画像を指定して変換
+python c.py input.png
+
+# 引数なしの場合（カレントディレクトリの c.png 等を自動検索して変換）
+python c.py
+```
+
+- 生成されるファイル: `<元のファイル名>.ico`, `<元のファイル名>.icns`
+- 対応フォーマット: `.png`, `.jpg` など PIL が読み込める形式
 
 ### 簡易テスト
 
@@ -108,7 +123,8 @@ python resize.py input.jpg output.jpg 800 600
 
 ```
 background_remover.py  # 単体画像用 CLI + BackgroundRemover クラス
-batch_remover.py       # ディレクトリ一括処理用 CLI
+r.py                   # ディレクトリ一括処理用 CLI (旧 batch_remover.py)
+c.py                   # アイコン作成用スクリプト (.ico, .icns)
 resize.py              # アスペクト比無視で指定サイズへリサイズ
 requirements.txt       # 推論・画像処理に必要な依存関係
 products/              # (任意) 処理前サンプル

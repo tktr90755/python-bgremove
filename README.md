@@ -92,11 +92,24 @@ python test_remover.py
 - `test_image.jpg` をリポジトリ直下に用意してから実行してください
 - 成功すると `_no_bg.png` が生成され、終了コード 0 を返します
 
+### 画像リサイズ (resize.py)
+
+指定した幅と高さに画像をリサイズします（アスペクト比は無視され、指定サイズに変形されます）。
+
+```bash
+# 基本的な使い方
+python resize.py <入力画像パス> <出力画像パス> <幅(px)> <高さ(px)>
+
+# 具体例: input.jpg を 800x600 にリサイズして output.jpg に保存
+python resize.py input.jpg output.jpg 800 600
+```
+
 ## プロジェクト構成
 
 ```
 background_remover.py  # 単体画像用 CLI + BackgroundRemover クラス
 batch_remover.py       # ディレクトリ一括処理用 CLI
+resize.py              # アスペクト比無視で指定サイズへリサイズ
 requirements.txt       # 推論・画像処理に必要な依存関係
 products/              # (任意) 処理前サンプル
 products_no_bg/        # (任意) 処理済み出力の例
